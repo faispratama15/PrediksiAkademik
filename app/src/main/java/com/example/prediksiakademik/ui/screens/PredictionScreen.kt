@@ -18,8 +18,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.prediksiakademik.data.model.PredictionRequest
-import com.example.prediksiakademik.ui.theme.Lavender
-import com.example.prediksiakademik.ui.theme.PurplePrimary
 import com.example.prediksiakademik.viewmodel.PredictionViewModel
 import java.util.Locale
 
@@ -29,8 +27,13 @@ fun PredictionScreen(
 ) {
     val state = viewModel.uiState
 
-    var targetSemester by remember { mutableIntStateOf(6) }
-    var targetExpanded by remember { mutableStateOf(false) }
+    var targetSemester by remember {
+        mutableIntStateOf(6)
+    }
+
+    var targetExpanded by remember {
+        mutableStateOf(false)
+    }
 
     val semesterValues = remember {
         mutableStateListOf("", "", "", "", "")
@@ -47,17 +50,17 @@ fun PredictionScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+            .padding(horizontal = 20.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
 
         // HEADER
         Column(
-            verticalArrangement = Arrangement.spacedBy(7.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = Lavender
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.tertiary
             ) {
                 Text(
                     text = "ACADEMIC PREDICTION",
@@ -65,7 +68,7 @@ fun PredictionScreen(
                         horizontal = 12.dp,
                         vertical = 7.dp
                     ),
-                    color = PurplePrimary,
+                    color = MaterialTheme.colorScheme.onTertiary,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -74,181 +77,259 @@ fun PredictionScreen(
             Text(
                 text = "Prediksi Akademik",
                 style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             Text(
-                text = "Perkirakan performa akademikmu berdasarkan nilai semester sebelumnya.",
+                text = "Perkirakan performa akademik berdasarkan nilai semester sebelumnya.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
-        // TARGET SEMESTER
-        Card(
+        // INFORMASI ALUR
+        Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            ),
-            elevation = CardDefaults.cardElevation(2.dp)
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.tertiary
         ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            Row(
+                modifier = Modifier.padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "01  |  Target Prediksi",
-                    style = MaterialTheme.typography.titleMedium,
+                    text = "i",
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = PurplePrimary
+                    color = MaterialTheme.colorScheme.primary
                 )
 
                 Text(
-                    text = "Pilih semester yang ingin diprediksi.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "Masukkan nilai semester sebelumnya dengan skala 0 sampai 4.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onTertiary
                 )
+            }
+        }
 
-                ExposedDropdownMenuBox(
-                    expanded = targetExpanded,
-                    onExpandedChange = {
-                        if (!state.isLoading) {
-                            targetExpanded = !targetExpanded
-                        }
-                    }
+        // 01. TARGET SEMESTER
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            SectionHeaderPrediction(
+                number = "01",
+                title = "Target Prediksi",
+                subtitle = "Tentukan semester yang ingin diprediksi."
+            )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ),
+                border = CardDefaults.outlinedCardBorder()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    OutlinedTextField(
-                        value = "Semester $targetSemester",
-                        onValueChange = {},
-                        readOnly = true,
-                        label = {
-                            Text("Target Semester")
-                        },
-                        trailingIcon = {
-                            ExposedDropdownMenuDefaults.TrailingIcon(
-                                expanded = targetExpanded
-                            )
-                        },
-                        modifier = Modifier
-                            .menuAnchor(
-                                type = ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                                enabled = !state.isLoading
-                            )
-                            .fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
-                        enabled = !state.isLoading,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = PurplePrimary
-                        )
+                    Text(
+                        text = "Pilih Semester Tujuan",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
                     )
 
-                    ExposedDropdownMenu(
+                    ExposedDropdownMenuBox(
                         expanded = targetExpanded,
-                        onDismissRequest = {
-                            targetExpanded = false
+                        onExpandedChange = {
+                            if (!state.isLoading) {
+                                targetExpanded = !targetExpanded
+                            }
                         }
                     ) {
-                        (2..6).forEach { semester ->
-                            DropdownMenuItem(
-                                text = {
-                                    Text("Semester $semester")
-                                },
-                                onClick = {
-                                    targetSemester = semester
-                                    targetExpanded = false
-                                    validationError = null
-                                    viewModel.resetResult()
-                                }
+                        OutlinedTextField(
+                            value = "Semester $targetSemester",
+                            onValueChange = {},
+                            readOnly = true,
+                            label = {
+                                Text("Target Semester")
+                            },
+                            trailingIcon = {
+                                ExposedDropdownMenuDefaults.TrailingIcon(
+                                    expanded = targetExpanded
+                                )
+                            },
+                            modifier = Modifier
+                                .menuAnchor(
+                                    type = ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                    enabled = !state.isLoading
+                                )
+                                .fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                            enabled = !state.isLoading,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                focusedLabelColor = MaterialTheme.colorScheme.primary
                             )
+                        )
+
+                        ExposedDropdownMenu(
+                            expanded = targetExpanded,
+                            onDismissRequest = {
+                                targetExpanded = false
+                            }
+                        ) {
+                            (2..6).forEach { semester ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text("Semester $semester")
+                                    },
+                                    onClick = {
+                                        targetSemester = semester
+                                        targetExpanded = false
+                                        validationError = null
+                                        viewModel.resetResult()
+                                    }
+                                )
+                            }
                         }
                     }
+
+                    Text(
+                        text = "Sistem akan menggunakan nilai semester 1 sampai ${targetSemester - 1}.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }
 
-        // INPUT NILAI
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            ),
-            elevation = CardDefaults.cardElevation(2.dp)
+        // 02. INPUT NILAI
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+            SectionHeaderPrediction(
+                number = "02",
+                title = "Nilai Akademik",
+                subtitle = "Masukkan nilai dari semester sebelumnya."
+            )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ),
+                border = CardDefaults.outlinedCardBorder()
             ) {
-                Text(
-                    text = "02  |  Nilai Akademik",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = PurplePrimary
-                )
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
 
-                Text(
-                    text = "Masukkan nilai dari semester sebelumnya. Gunakan rentang nilai 0 sampai 4.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                repeat(requiredInputs) { index ->
-
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Semester ${index + 1}",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold
+                            text = "Data Nilai Semester",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
                         )
 
-                        OutlinedTextField(
-                            value = semesterValues[index],
-                            onValueChange = { newValue ->
-                                val normalized = newValue.replace(',', '.')
-
-                                val validFormat =
-                                    normalized.isEmpty() ||
-                                            normalized.matches(
-                                                Regex("^-?\\d{0,1}(\\.\\d{0,4})?$")
-                                            )
-
-                                if (validFormat) {
-                                    semesterValues[index] = newValue
-                                    validationError = null
-                                }
-                            },
-                            placeholder = {
-                                Text("Contoh: 3.50")
-                            },
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Text
-                            ),
-                            singleLine = true,
-                            enabled = !state.isLoading,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = PurplePrimary,
-                                focusedLabelColor = PurplePrimary
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.tertiary
+                        ) {
+                            Text(
+                                text = "$requiredInputs Input",
+                                modifier = Modifier.padding(
+                                    horizontal = 10.dp,
+                                    vertical = 6.dp
+                                ),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onTertiary,
+                                fontWeight = FontWeight.Bold
                             )
+                        }
+                    }
+
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
+
+                    repeat(requiredInputs) { index ->
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "Semester ${index + 1}",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            OutlinedTextField(
+                                value = semesterValues[index],
+                                onValueChange = { newValue ->
+                                    val normalized = newValue.replace(',', '.')
+
+                                    val validFormat =
+                                        normalized.isEmpty() ||
+                                                normalized.matches(
+                                                    Regex("^-?\\d{0,1}(\\.\\d{0,4})?$")
+                                                )
+
+                                    if (validFormat) {
+                                        semesterValues[index] = newValue
+                                        validationError = null
+                                    }
+                                },
+                                placeholder = {
+                                    Text("Contoh: 3.50")
+                                },
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Decimal
+                                ),
+                                singleLine = true,
+                                enabled = !state.isLoading,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                    focusedLabelColor = MaterialTheme.colorScheme.primary
+                                )
+                            )
+                        }
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.tertiary.copy(
+                            alpha = 0.65f
+                        )
+                    ) {
+                        Text(
+                            text = "Rentang nilai yang diperbolehkan: 0 – 4",
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(11.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onTertiary
                         )
                     }
                 }
-
-                Text(
-                    text = "Jumlah nilai yang harus diisi: $requiredInputs",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
         }
 
         // VALIDASI
         validationError?.let { message ->
             Card(
+                modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.errorContainer
                 ),
@@ -306,15 +387,16 @@ fun PredictionScreen(
             enabled = !state.isLoading,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp),
-            shape = RoundedCornerShape(16.dp),
+                .height(54.dp),
+            shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = PurplePrimary
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
         ) {
             if (state.isLoading) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(21.dp),
                     color = MaterialTheme.colorScheme.onPrimary,
                     strokeWidth = 2.dp
                 )
@@ -332,94 +414,178 @@ fun PredictionScreen(
 
         // ERROR DARI VIEWMODEL
         state.error?.let { message ->
-            Text(
-                text = message,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-
-        // HASIL PREDIKSI
-        state.result?.let { result ->
-
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Lavender
-                )
+                    containerColor = MaterialTheme.colorScheme.errorContainer
+                ),
+                shape = RoundedCornerShape(12.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(22.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                Text(
+                    text = message,
+                    modifier = Modifier.padding(14.dp),
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+
+        // 03. HASIL PREDIKSI
+        state.result?.let { result ->
+
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                SectionHeaderPrediction(
+                    number = "03",
+                    title = "Hasil Prediksi",
+                    subtitle = "Estimasi performa akademik Anda."
+                )
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
                 ) {
-                    Text(
-                        text = "03  |  Hasil Prediksi",
-                        color = PurplePrimary,
-                        fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-
-                    Text(
-                        text = "Semester ${result.semesterPrediksi}",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-
-                    Text(
-                        text = String.format(
-                            Locale.US,
-                            "%.4f",
-                            result.prediksiNilai
-                        ),
-                        style = MaterialTheme.typography.displayMedium,
-                        color = PurplePrimary,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    HorizontalDivider()
-
-                    Text(
-                        text = "Kategori Performa",
-                        style = MaterialTheme.typography.labelLarge
-                    )
-
-                    Text(
-                        text = result.kategoriPerforma,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = PurplePrimary
-                    )
-
-                    Text(
-                        text = "Algoritma: ${result.algoritma}",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
-                    Text(
-                        text = "Hasil ini merupakan estimasi berdasarkan nilai semester sebelumnya, bukan jaminan nilai akademik yang akan diperoleh.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    OutlinedButton(
-                        onClick = {
-                            viewModel.resetResult()
-
-                            semesterValues.indices.forEach {
-                                semesterValues[it] = ""
-                            }
-
-                            validationError = null
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
-                        Text("Prediksi Ulang")
+                        Text(
+                            text = "HASIL ESTIMASI NILAI",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(
+                                alpha = 0.8f
+                            )
+                        )
+
+                        Text(
+                            text = "Semester ${result.semesterPrediksi}",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
+
+                        Text(
+                            text = String.format(
+                                Locale.US,
+                                "%.4f",
+                                result.prediksiNilai
+                            ),
+                            style = MaterialTheme.typography.displayMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
+
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.onPrimary.copy(
+                                alpha = 0.35f
+                            )
+                        )
+
+                        Text(
+                            text = "Kategori Performa",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(
+                                alpha = 0.85f
+                            )
+                        )
+
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.onPrimary
+                        ) {
+                            Text(
+                                text = result.kategoriPerforma,
+                                modifier = Modifier.padding(
+                                    horizontal = 14.dp,
+                                    vertical = 8.dp
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+
+                        Text(
+                            text = "Algoritma: ${result.algoritma}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
                     }
+                }
+
+                Text(
+                    text = "Hasil prediksi merupakan estimasi berdasarkan nilai semester sebelumnya, bukan jaminan nilai akademik yang akan diperoleh.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                OutlinedButton(
+                    onClick = {
+                        viewModel.resetResult()
+
+                        semesterValues.indices.forEach {
+                            semesterValues[it] = ""
+                        }
+
+                        validationError = null
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp)
+                ) {
+                    Text("Prediksi Ulang")
                 }
             }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
+    }
+}
+
+@Composable
+private fun SectionHeaderPrediction(
+    number: String,
+    title: String,
+    subtitle: String
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = MaterialTheme.colorScheme.tertiary
+        ) {
+            Text(
+                text = number,
+                modifier = Modifier.padding(
+                    horizontal = 12.dp,
+                    vertical = 10.dp
+                ),
+                color = MaterialTheme.colorScheme.onTertiary,
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleSmall
+            )
+        }
+
+        Column(
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }

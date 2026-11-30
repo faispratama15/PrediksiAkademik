@@ -5,25 +5,30 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val PurpleColorScheme = lightColorScheme(
+private val AcademicColorScheme = lightColorScheme(
+
+    // Warna utama
     primary = PurplePrimary,
     onPrimary = White,
 
     secondary = PurpleDark,
     onSecondary = White,
 
-    tertiary = LavenderCard,
+    tertiary = PurpleLight,
     onTertiary = TextDark,
 
+    // Background
     background = BackgroundLight,
     onBackground = TextDark,
 
+    // Surface
     surface = White,
     onSurface = TextDark,
 
     surfaceVariant = Lavender,
     onSurfaceVariant = TextSecondary,
 
+    // Status
     error = ErrorRed,
     onError = White
 )
@@ -33,7 +38,7 @@ fun PrediksiAkademikTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = PurpleColorScheme,
+        colorScheme = AcademicColorScheme,
         typography = MaterialTheme.typography,
         content = content
     )

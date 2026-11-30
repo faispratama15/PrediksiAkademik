@@ -2,17 +2,19 @@
 package com.example.prediksiakademik.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.prediksiakademik.ui.theme.Lavender
 
 @Composable
 fun HomeScreen(
@@ -24,203 +26,277 @@ fun HomeScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp)
+            .padding(horizontal = 20.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
 
         // HEADER
-        Column(
-            verticalArrangement = Arrangement.spacedBy(7.dp)
-        ) {
-            Text(
-                text = "ACADEMIC PREDICTION",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold
-            )
-
-            Text(
-                text = "Halo, Mahasiswa! 👋",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-
-            Text(
-                text = "Kenali dan prediksi performa akademikmu.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-
-        // HERO CARD
-        Card(
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primary
-            )
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 Text(
-                    text = "PREDIKSI AKADEMIK",
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    text = "ACADEMIC PREDICTION",
                     style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = "Masa depan akademik dimulai dari sini.",
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
+                    text = "Beranda",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Text(
-                    text = "Masukkan nilai semester sebelumnya untuk memperkirakan performa akademik pada semester berikutnya.",
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    style = MaterialTheme.typography.bodyMedium
+                    text = "Ringkasan sistem akademik",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
 
-                Button(
-                    onClick = onStartPrediction,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.primary
-                    )
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.tertiary
+            ) {
+                Text(
+                    text = "AP",
+                    modifier = Modifier.padding(
+                        horizontal = 15.dp,
+                        vertical = 13.dp
+                    ),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onTertiary
+                )
+            }
+        }
+
+        // HERO SECTION
+        Box(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp)),
+                color = MaterialTheme.colorScheme.primary
+            ) {
+                Column(
+                    modifier = Modifier.padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Text(
-                        text = "Mulai Prediksi  →",
-                        fontWeight = FontWeight.Bold
+                        text = "PREDIKSI AKADEMIK",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary.copy(
+                            alpha = 0.85f
+                        )
                     )
+
+                    Text(
+                        text = "Kenali Performa Akademik Anda",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+
+                    Text(
+                        text = "Gunakan nilai semester sebelumnya untuk memperkirakan performa akademik pada semester berikutnya.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimary.copy(
+                            alpha = 0.9f
+                        )
+                    )
+
+                    Button(
+                        onClick = onStartPrediction,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.primary
+                        )
+                    ) {
+                        Text(
+                            text = "Mulai Prediksi  →",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
 
-        // STATISTIK INFORMASI
-        Text(
-            text = "Informasi Prediksi",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        // INFORMASI SISTEM
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            InfoCard(
-                title = "Semester",
-                value = "2 – 6",
-                description = "Target prediksi",
-                modifier = Modifier.weight(1f)
+            SectionHeader(
+                title = "Informasi Sistem",
+                subtitle = "Ketentuan prediksi akademik"
             )
 
-            InfoCard(
-                title = "Rentang Nilai",
-                value = "0 – 4",
-                description = "Skala nilai input",
-                modifier = Modifier.weight(1f)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                StatisticCard(
+                    title = "Semester",
+                    value = "2 – 6",
+                    description = "Target prediksi",
+                    modifier = Modifier.weight(1f)
+                )
+
+                StatisticCard(
+                    title = "Rentang Nilai",
+                    value = "0 – 4",
+                    description = "Skala nilai",
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
 
-        // FITUR APLIKASI
-        Text(
-            text = "Fitur Aplikasi",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        // MENU UTAMA
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            FeatureCard(
-                title = "Prediksi",
+            SectionHeader(
+                title = "Menu Utama",
+                subtitle = "Akses fitur aplikasi"
+            )
+
+            DashboardMenuItem(
+                symbol = "P",
+                title = "Prediksi Akademik",
                 description = "Perkirakan nilai semester berikutnya",
-                symbol = "◎",
-                modifier = Modifier.weight(1f),
                 onClick = onStartPrediction
             )
 
-            FeatureCard(
-                title = "Riwayat",
-                description = "Lihat hasil prediksi sebelumnya",
-                symbol = "◷",
-                modifier = Modifier.weight(1f),
+            DashboardMenuItem(
+                symbol = "R",
+                title = "Riwayat Prediksi",
+                description = "Lihat hasil prediksi yang telah disimpan",
                 onClick = onOpenHistory
             )
         }
 
         // ALGORITMA
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Lavender
-            )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+            SectionHeader(
+                title = "Metode Prediksi",
+                subtitle = "Teknologi yang digunakan"
+            )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                ),
+                border = CardDefaults.outlinedCardBorder()
             ) {
-                Text(
-                    text = "⚙ Teknologi Prediksi",
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.titleMedium
-                )
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.tertiary
+                    ) {
+                        Text(
+                            text = "LR",
+                            modifier = Modifier.padding(14.dp),
+                            color = MaterialTheme.colorScheme.onTertiary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
 
-                Text(
-                    text = "Linear Regression",
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "Linear Regression",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
 
-                Text(
-                    text = "Algoritma Machine Learning yang digunakan untuk memperkirakan nilai akademik berdasarkan nilai semester sebelumnya.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                        Text(
+                            text = "Algoritma regresi untuk memperkirakan nilai akademik.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         }
 
         // CARA PENGGUNAAN
-        Text(
-            text = "Cara Menggunakan",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            SectionHeader(
+                title = "Cara Penggunaan",
+                subtitle = "Langkah melakukan prediksi"
+            )
 
-        StepItem(
-            number = "01",
-            title = "Pilih Semester",
-            description = "Tentukan semester yang ingin diprediksi."
-        )
+            UsageStep(
+                number = "01",
+                title = "Pilih semester",
+                description = "Tentukan semester yang ingin diprediksi."
+            )
 
-        StepItem(
-            number = "02",
-            title = "Masukkan Nilai",
-            description = "Isi nilai semester sebelumnya sesuai data akademik."
-        )
+            UsageStep(
+                number = "02",
+                title = "Masukkan nilai",
+                description = "Isi nilai akademik semester sebelumnya."
+            )
 
-        StepItem(
-            number = "03",
-            title = "Lihat Hasil",
-            description = "Sistem akan menampilkan estimasi nilai dan kategori performa."
-        )
+            UsageStep(
+                number = "03",
+                title = "Lihat hasil",
+                description = "Periksa estimasi nilai dan kategori performa."
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
     }
 }
 
 @Composable
-private fun InfoCard(
+private fun SectionHeader(
+    title: String,
+    subtitle: String
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun StatisticCard(
     title: String,
     value: String,
     description: String,
@@ -228,15 +304,17 @@ private fun InfoCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(2.dp)
+        border = CardDefaults.outlinedCardBorder()
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
                 text = title,
@@ -246,54 +324,12 @@ private fun InfoCard(
 
             Text(
                 text = value,
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold
-            )
-
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-@Composable
-private fun FeatureCard(
-    title: String,
-    description: String,
-    symbol: String,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    Card(
-        modifier = modifier.heightIn(min = 155.dp),
-        onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        elevation = CardDefaults.cardElevation(2.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Text(
-                text = symbol,
                 style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
 
             Text(
-                text = title,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleMedium
-            )
-
-            Text(
                 text = description,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -303,7 +339,73 @@ private fun FeatureCard(
 }
 
 @Composable
-private fun StepItem(
+private fun DashboardMenuItem(
+    symbol: String,
+    title: String,
+    description: String,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = CardDefaults.outlinedCardBorder()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.tertiary
+            ) {
+                Text(
+                    text = symbol,
+                    modifier = Modifier.padding(
+                        horizontal = 16.dp,
+                        vertical = 13.dp
+                    ),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onTertiary
+                )
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Text(
+                text = "›",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+    }
+}
+
+@Composable
+private fun UsageStep(
     number: String,
     title: String,
     description: String
@@ -313,18 +415,18 @@ private fun StepItem(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = Lavender
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.tertiary),
+            contentAlignment = Alignment.Center
         ) {
             Text(
                 text = number,
-                modifier = Modifier.padding(
-                    horizontal = 14.dp,
-                    vertical = 12.dp
-                ),
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onTertiary,
+                style = MaterialTheme.typography.labelLarge
             )
         }
 
@@ -334,8 +436,8 @@ private fun StepItem(
         ) {
             Text(
                 text = title,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold
             )
 
             Text(

@@ -10,11 +10,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.example.prediksiakademik.ui.screens.AboutScreen
 import com.example.prediksiakademik.ui.screens.HistoryScreen
 import com.example.prediksiakademik.ui.screens.HomeScreen
 import com.example.prediksiakademik.ui.screens.PredictionScreen
-import com.example.prediksiakademik.ui.theme.PrediksiAkademikTheme
+import com.example.prediksiakademik.ui.theme.*
 
 enum class AppTab {
     HOME,
@@ -44,7 +46,11 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     bottomBar = {
-                        NavigationBar {
+                        NavigationBar(
+                            containerColor = LavenderCard,
+                            contentColor = TextDark,
+                            tonalElevation = 0.dp
+                        ) {
 
                             NavigationBarItem(
                                 selected = selectedTab == AppTab.HOME,
@@ -56,7 +62,14 @@ class MainActivity : ComponentActivity() {
                                 },
                                 label = {
                                     Text("Beranda")
-                                }
+                                },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = PurpleDark,
+                                    selectedTextColor = PurpleDark,
+                                    unselectedIconColor = TextSecondary,
+                                    unselectedTextColor = TextSecondary,
+                                    indicatorColor = Color(0xFFDCE3D5)
+                                )
                             )
 
                             NavigationBarItem(
@@ -69,7 +82,14 @@ class MainActivity : ComponentActivity() {
                                 },
                                 label = {
                                     Text("Prediksi")
-                                }
+                                },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = PurpleDark,
+                                    selectedTextColor = PurpleDark,
+                                    unselectedIconColor = TextSecondary,
+                                    unselectedTextColor = TextSecondary,
+                                    indicatorColor = Color(0xFFDCE3D5)
+                                )
                             )
 
                             NavigationBarItem(
@@ -82,7 +102,14 @@ class MainActivity : ComponentActivity() {
                                 },
                                 label = {
                                     Text("Riwayat")
-                                }
+                                },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = PurpleDark,
+                                    selectedTextColor = PurpleDark,
+                                    unselectedIconColor = TextSecondary,
+                                    unselectedTextColor = TextSecondary,
+                                    indicatorColor = Color(0xFFDCE3D5)
+                                )
                             )
 
                             NavigationBarItem(
@@ -95,7 +122,14 @@ class MainActivity : ComponentActivity() {
                                 },
                                 label = {
                                     Text("Tentang")
-                                }
+                                },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = PurpleDark,
+                                    selectedTextColor = PurpleDark,
+                                    unselectedIconColor = TextSecondary,
+                                    unselectedTextColor = TextSecondary,
+                                    indicatorColor = Color(0xFFDCE3D5)
+                                )
                             )
                         }
                     }
@@ -105,7 +139,6 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding),
                         color = MaterialTheme.colorScheme.background
                     ) {
-
                         when (selectedTab) {
 
                             AppTab.HOME -> {
